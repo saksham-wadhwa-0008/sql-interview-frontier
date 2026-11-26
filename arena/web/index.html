@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL Interview Frontier — Aggressive Practice Arena</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+  <header class="app-header">
+    <div class="header-left">
+      <div class="logo-badge">⚔️ SQL FRONTIER</div>
+      <div class="header-title">
+        <h1>Aggressive Interview Practice Arena</h1>
+        <span class="user-tag">22 Challenges &bull; 6 Tracks &bull; BigQuery &bull; T-SQL &bull; ANSI SQL</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <button id="btn-mode-problems" class="tab-btn active">🎯 Interview Problems</button>
+      <button id="btn-mode-playground" class="tab-btn">⚡ SQL Playground</button>
+      <div class="status-indicator"><span class="dot green"></span> Live DB Connected</div>
+    </div>
+  </header>
+
+  <div class="main-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-search">
+        <input type="text" id="search-input" placeholder="Search problems or tables...">
+      </div>
+      <div class="track-filter">
+        <select id="track-select">
+          <option value="ALL">All Tracks (22 Problems)</option>
+          <option value="Track 6">Track 6: Corporate Relations & Partnership ROI</option>
+          <option value="Track 1">Track 1: Swiggy Hyperlocal & Food-Tech</option>
+          <option value="Track 2">Track 2: Healthcare & Reconciliation</option>
+          <option value="Track 3">Track 3: Advanced SQL Patterns</option>
+          <option value="Track 4">Track 4: Dimensional Modeling</option>
+          <option value="Track 5">Track 5: ETL & Data Governance</option>
+        </select>
+      </div>
+
+      <div class="sidebar-block challenges-block">
+        <div class="section-title">
+          <span>🎯 CHALLENGES</span>
+          <span class="count-badge" id="challenge-count">0</span>
+        </div>
+        <div class="problem-list" id="problem-list">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <div class="sidebar-separator"></div>
+
+      <div class="sidebar-block schema-block">
+        <div class="section-title collapsible" id="toggle-schema">
+          <span id="schema-header-text">🗄️ DATABASE SCHEMAS</span>
+          <span class="chevron" id="schema-chevron">&#9662;</span>
+        </div>
+        <div class="schema-list" id="schema-list">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Problem Info Card -->
+      <section class="problem-card" id="problem-card">
+        <div class="card-header">
+          <div>
+            <span class="problem-id-badge" id="prob-id">SWIGGY-01</span>
+            <span class="difficulty-badge medium" id="prob-diff">Medium</span>
+            <span class="category-badge" id="prob-cat">SQL</span>
+            <h2 id="prob-title">Top 5 Restaurants by Order Value in Each City</h2>
+          </div>
+          <div class="card-tools">
+            <button id="btn-hint" class="action-pill">💡 Hint <span id="hint-counter">(0/0)</span></button>
+            <button id="btn-starter" class="action-pill">🔄 Reset Template</button>
+            <button id="btn-solution" class="action-pill highlight">🎯 Solution & Dialects</button>
+          </div>
+        </div>
+
+        <div class="problem-meta-bar">
+          <strong>Referenced Tables:</strong>
+          <span id="prob-tables" class="table-tags"></span>
+        </div>
+
+        <div class="problem-description" id="prob-desc">
+          <!-- Rendered description -->
+        </div>
+
+        <!-- Hint Banner -->
+        <div class="hint-box hidden" id="hint-box"></div>
+
+        <!-- Solution & Interview Breakdown Modal/Drawer -->
+        <div class="solution-drawer hidden" id="solution-drawer">
+          <div class="drawer-header">
+            <h3>Reference Solution & Analytical Defense</h3>
+            <button id="btn-close-solution" class="close-btn">&times;</button>
+          </div>
+          <div class="drawer-content" id="solution-content"></div>
+        </div>
+      </section>
+
+      <!-- SQL Editor & Execution Area -->
+      <section class="editor-section">
+        <div class="editor-toolbar">
+          <div class="toolbar-title">
+            <span>SQL QUERY EDITOR</span>
+            <span class="hint-shortcut">(Press <kbd>Cmd</kbd> + <kbd>Enter</kbd> to Test)</span>
+          </div>
+          <div class="toolbar-actions">
+            <button id="btn-run-raw" class="btn secondary">⚡ Run Query</button>
+            <button id="btn-grade" class="btn primary">🧪 Submit & Test</button>
+          </div>
+        </div>
+
+        <div class="editor-wrapper">
+          <textarea id="sql-editor" spellcheck="false" placeholder="Write your SQL query here..."></textarea>
+        </div>
+      </section>
+
+      <!-- Output / Results Section -->
+      <section class="results-section">
+        <div class="results-header">
+          <div class="results-tabs">
+            <button class="res-tab active" data-tab="tab-output">Query Output</button>
+            <button class="res-tab" data-tab="tab-expected">Expected Output</button>
+            <button class="res-tab" data-tab="tab-diff">Diff / Analysis</button>
+            <button class="res-tab" data-tab="tab-schema-viewer">Schema Inspector</button>
+          </div>
+          <div class="execution-metrics" id="metrics-bar">
+            Ready
+          </div>
+        </div>
+
+        <!-- Output Views -->
+        <div class="results-body">
+          <div id="tab-output" class="tab-pane active">
+            <div id="status-banner" class="status-banner info">
+              Run a query or submit for grading to view results.
+            </div>
+            <div class="table-responsive" id="output-table-container"></div>
+          </div>
+
+          <div id="tab-expected" class="tab-pane">
+            <div class="status-banner info">Expected reference output table.</div>
+            <div class="table-responsive" id="expected-table-container"></div>
+          </div>
+
+          <div id="tab-diff" class="tab-pane">
+            <div class="diff-viewer" id="diff-container">
+              No mismatch recorded. Run grading test to view diagnostic comparison.
+            </div>
+          </div>
+
+          <div id="tab-schema-viewer" class="tab-pane">
+            <div id="schema-inspector-content">Select a table from the sidebar to inspect columns and sample rows.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
